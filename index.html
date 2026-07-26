@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Action Items">
+<meta name="theme-color" content="#0f1420">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Terra Vista Action Items","short_name":"Action Items","start_url":"./","display":"standalone","background_color":"%230f1420","theme_color":"%230f1420"}'>
+<title>Terra Vista — Action Items</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#1a2130; --card2:#141b28; --line:#252d3d;
+    --txt:#e6e9ef; --mut:#8a93a6;
+    --open:#4a90d9; --over:#e5484d; --soon:#f0a020; --done:#3fb463;
+    --accent:#4a90d9;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:max(14px,env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;font-size:15px}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+  .v{font-size:11px;color:var(--mut);font-weight:600;border:1px solid var(--line);
+     padding:1px 6px;border-radius:20px}
+  .sync{color:var(--mut);font-size:12px;margin:0 0 14px}
+  /* tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+  .tile .n{font-size:24px;font-weight:700;line-height:1}
+  .tile .l{font-size:10.5px;color:var(--mut);margin-top:4px;text-transform:uppercase;letter-spacing:.4px}
+  .tile.over .n{color:var(--over)} .tile.soon .n{color:var(--soon)}
+  .tile.open .n{color:var(--open)} .tile.done .n{color:var(--done)}
+  /* controls */
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+  .seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg button{background:none;border:none;color:var(--mut);padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .seg button.on{background:#1e2942;color:#cfe0f7}
+  select,input,textarea{background:var(--card);color:var(--txt);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;outline:none}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%238a93a6' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+  label.fld{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px}
+  /* assoc/person groups */
+  h2.grp{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:18px 0 8px;font-weight:600}
+  .assoc{margin-bottom:10px}
+  .ahead{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;cursor:pointer;user-select:none}
+  .ahead .caret{color:var(--mut);transition:transform .15s;font-size:12px}
+  .ahead.closed .caret{transform:rotate(-90deg)}
+  .ahead .atitle{font-weight:600;font-size:15px;flex:1}
+  .ahead .abadge{font-size:11px;color:var(--mut);background:var(--card2);padding:2px 8px;border-radius:20px}
+  .items{padding:4px 0}
+  .item{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:none}
+  .cb{width:22px;height:22px;border-radius:6px;border:2px solid var(--mut);flex:none;margin-top:1px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;background:none}
+  .cb.done{background:var(--done);border-color:var(--done)}
+  .cb.done::after{content:"✓";color:#0f1420;font-weight:800;font-size:14px}
+  .idet{flex:1;min-width:0}
+  .iact{font-size:14.5px;line-height:1.35}
+  .item.done .iact{text-decoration:line-through;color:var(--mut)}
+  .imeta{font-size:12px;color:var(--mut);margin-top:3px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .pill{padding:1px 7px;border-radius:20px;background:var(--card2);border:1px solid var(--line)}
+  .due.overdue{color:var(--over);font-weight:600} .due.due_soon{color:var(--soon);font-weight:600}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .dot.open{background:var(--open)} .dot.overdue{background:var(--over)}
+  .dot.due_soon{background:var(--soon)} .dot.closed{background:var(--done)}
+  .idel{background:none;border:none;color:var(--mut);font-size:16px;cursor:pointer;padding:2px 6px;flex:none}
+  .arch-btn{margin:8px 0 0;width:100%;background:var(--card2);border:1px dashed var(--line);color:var(--mut);
+    padding:9px;border-radius:10px;font-size:12.5px;cursor:pointer}
+  .empty{color:var(--mut);text-align:center;padding:30px 10px;font-size:14px}
+  /* focus strip */
+  .focus{background:linear-gradient(180deg,#221722,#1a2130);border:1px solid #5a2b34;border-radius:12px;
+    padding:10px 12px;margin-bottom:14px}
+  .focus.clear{background:var(--card);border-color:var(--line)}
+  .focus h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#e5848a}
+  .focus.clear h3{color:var(--done)}
+  .frow{display:flex;gap:9px;align-items:center;padding:6px 2px;font-size:13.5px}
+  .frow .cb{width:20px;height:20px}
+  .frow .fa{flex:1;min-width:0}
+  .frow .fa small{color:var(--mut);display:block;font-size:11.5px;margin-top:1px}
+  .needflag{font-size:10.5px;color:#0f1420;background:var(--soon);padding:1px 6px;border-radius:20px;font-weight:700;margin-left:6px}
+  /* add sheet */
+  .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;
+    background:var(--accent);color:#fff;border:none;width:60px;height:60px;border-radius:30px;
+    font-size:30px;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;line-height:1}
+  dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:16px;
+    padding:0;max-width:560px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  dialog::backdrop{background:rgba(0,0,0,.55)}
+  .dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
+  .dhead h3{margin:0;font-size:17px}
+  .dclose{background:none;border:none;color:var(--mut);font-size:22px;cursor:pointer}
+  .dbody{padding:6px 18px 18px;display:flex;flex-direction:column;gap:12px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .micwrap{position:relative;display:flex;gap:8px;align-items:stretch}
+  .micwrap textarea,.micwrap input{flex:1}
+  .mic{background:#1e2942;border:1px solid var(--accent);color:#cfe0f7;border-radius:10px;
+    padding:0 14px;font-size:18px;cursor:pointer;flex:none}
+  .mic.rec{background:var(--over);border-color:var(--over);color:#fff;animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.55}}
+  .hint{font-size:11.5px;color:var(--mut);margin-top:-4px}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:11px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+  .btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+  .tabs{display:flex;gap:6px;padding:0 18px;margin-top:4px}
+  .tabs button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--mut);
+    padding:9px;border-radius:9px 9px 0 0;font-size:13px;font-weight:600;cursor:pointer}
+  .tabs button.on{background:var(--card);border-bottom-color:var(--card);color:#cfe0f7}
+  .qcnote{font-size:12px;color:var(--mut)}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));
+    background:#233049;color:#e6e9ef;border:1px solid var(--accent);padding:10px 16px;border-radius:24px;
+    font-size:13px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+  .toast.show{opacity:1}
+  .footlinks{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+  .footlinks button{flex:1;min-width:130px;background:var(--card);border:1px solid var(--line);color:var(--mut);
+    padding:11px;border-radius:11px;font-size:12.5px;cursor:pointer}
+  .hchip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);
+    border-radius:20px;padding:5px 8px 5px 12px;font-size:13px}
+  .hchip button{background:none;border:none;color:var(--mut);font-size:16px;cursor:pointer;line-height:1;padding:0 2px}
+  .hchip button:hover{color:var(--over)}
+  @media(max-width:560px){ .tiles{gap:6px} .tile .n{font-size:20px} h1{font-size:18px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Terra&nbsp;Vista — Action Items <span class="v" id="ver">v2</span></h1>
+  <p class="sync" id="sync">Your capture &amp; review board · the team's live list lives in Slack</p>
+
+  <div class="tiles">
+    <div class="tile open"><div class="n" id="t-open">0</div><div class="l">Open</div></div>
+    <div class="tile over"><div class="n" id="t-over">0</div><div class="l">Overdue</div></div>
+    <div class="tile soon"><div class="n" id="t-soon">0</div><div class="l">This week</div></div>
+    <div class="tile done"><div class="n" id="t-done">0</div><div class="l">Done</div></div>
+  </div>
+
+  <div id="focus"></div>
+
+  <div class="controls">
+    <div class="seg" id="viewseg">
+      <button data-v="hoa" class="on">By HOA</button>
+      <button data-v="person">By Person</button>
+    </div>
+    <select id="statusfilter" aria-label="Status filter">
+      <option value="open">Open items</option>
+      <option value="needs">⚠ Needs owner/date</option>
+      <option value="done">Completed</option>
+      <option value="all">All</option>
+      <option value="archived">Archived</option>
+    </select>
+    <select id="hoafilter" aria-label="HOA filter"><option value="">All HOAs</option></select>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="footlinks">
+    <button onclick="openManage()">🏘 Manage HOAs</button>
+    <button onclick="openMeeting()">📅 Next meeting &amp; calendar</button>
+    <button onclick="exportForSlack()">⇅ Send to Slack / share</button>
+    <button onclick="exportBackup()">⬇︎ Backup (.json)</button>
+    <button onclick="document.getElementById('importfile').click()">⬆︎ Restore</button>
+    <input type="file" id="importfile" accept=".json" style="display:none" onchange="importBackup(this)">
+  </div>
+</div>
+
+<button class="fab" onclick="openAdd()" aria-label="Add task">＋</button>
+
+<!-- Add dialog -->
+<dialog id="adddlg">
+  <div class="tabs">
+    <button id="tab-one" class="on" onclick="setTab('one')">One task</button>
+    <button id="tab-many" onclick="setTab('many')">Meeting capture</button>
+  </div>
+  <div class="dhead"><h3 id="addtitle">Add a task</h3><button class="dclose" onclick="closeAdd()">×</button></div>
+  <div class="dbody">
+    <!-- single -->
+    <div id="pane-one" style="display:flex;flex-direction:column;gap:12px">
+      <div>
+        <label class="fld">Action</label>
+        <div class="micwrap">
+          <textarea id="a_action" rows="2" placeholder="e.g. Get 3 bids for the clubhouse roof"></textarea>
+          <button class="mic" id="mic1" onclick="dictate(this,'a_action')" aria-label="Dictate">🎤</button>
+        </div>
+        <div class="hint">Tap 🎤 to dictate, or use the microphone on your iPhone keyboard.</div>
+      </div>
+      <div class="row2">
+        <div><label class="fld">HOA</label><select id="a_hoa"></select></div>
+        <div><label class="fld">Owner</label><select id="a_owner" onchange="ownerOther(this,'a_ownercustom')"></select></div>
+      </div>
+      <input id="a_ownercustom" placeholder="Name (board member / vendor / homeowner)" style="display:none">
+      <div class="row2">
+        <div><label class="fld">Due date</label><input type="date" id="a_due"></div>
+        <div><label class="fld">&nbsp;</label><select id="a_duequick" onchange="quickDue(this.value)">
+          <option value="">Quick pick…</option><option value="7">In 1 week</option>
+          <option value="14">In 2 weeks</option><option value="30">In 1 month</option>
+          <option value="meeting">Next meeting</option></select></div>
+      </div>
+      <button class="btn" onclick="addOne()">Add task</button>
+    </div>
+    <!-- many -->
+    <div id="pane-many" style="display:none;flex-direction:column;gap:12px">
+      <div>
+        <label class="fld">HOA for this meeting</label>
+        <select id="m_hoa"></select>
+      </div>
+      <div>
+        <label class="fld">Dictate or type each action on its own line</label>
+        <div class="micwrap">
+          <textarea id="m_text" rows="6" placeholder="Get 3 bids for the clubhouse roof&#10;Send violation letter to Unit 14&#10;Follow up with Cal Am on the water bill"></textarea>
+          <button class="mic" id="mic2" onclick="dictate(this,'m_text',true)" aria-label="Dictate">🎤</button>
+        </div>
+        <div class="hint">One task per line. You'll set owner &amp; due date on each after adding.</div>
+      </div>
+      <button class="btn" onclick="addMany()">Add all tasks</button>
+      <div class="qcnote">Tip: dictate the whole punch list at the end of the meeting — it splits on new lines.</div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Meeting/calendar dialog -->
+<dialog id="mtgdlg">
+  <div class="dhead"><h3>Next meeting &amp; calendar</h3><button class="dclose" onclick="document.getElementById('mtgdlg').close()">×</button></div>
+  <div class="dbody">
+    <div><label class="fld">HOA</label><select id="mt_hoa" onchange="loadMtg()"></select></div>
+    <div class="row2">
+      <div><label class="fld">Next meeting date</label><input type="date" id="mt_date"></div>
+      <div><label class="fld">Time</label><input type="time" id="mt_time" value="18:00"></div>
+    </div>
+    <button class="btn sec" onclick="saveMtg()">Save meeting date</button>
+    <button class="btn" onclick="addMeetingToCal()">📅 Add meeting to calendar</button>
+    <button class="btn sec" onclick="addDeadlinesToCal()">🗓 Add this HOA's due dates to calendar</button>
+    <div class="hint">Opens the iPhone share sheet → “Add to Calendar.” Reminders fire 1 day before.</div>
+  </div>
+</dialog>
+
+<!-- Manage HOAs dialog -->
+<dialog id="managedlg">
+  <div class="dhead"><h3>Manage HOAs</h3><button class="dclose" onclick="document.getElementById('managedlg').close()">×</button></div>
+  <div class="dbody">
+    <div>
+      <label class="fld">Add one HOA</label>
+      <div class="micwrap">
+        <input id="mg_one" placeholder="e.g. Golden Oaks" onkeydown="if(event.key==='Enter')addHoaOne()">
+        <button class="mic" onclick="addHoaOne()" aria-label="Add" style="font-size:22px">＋</button>
+      </div>
+    </div>
+    <div>
+      <label class="fld">Or paste your whole list (one HOA per line)</label>
+      <div class="micwrap">
+        <textarea id="mg_bulk" rows="4" placeholder="Anchor Oaks&#10;Kimberly Place&#10;Seaview Terrace&#10;Golden Oaks&#10;520 Lighthouse"></textarea>
+        <button class="mic" onclick="dictate(this,'mg_bulk',true)" aria-label="Dictate">🎤</button>
+      </div>
+      <button class="btn sec" onclick="addHoaBulk()">Add all from list</button>
+    </div>
+    <div>
+      <label class="fld">Current HOAs (<span id="mg_count">0</span>) — tap ✕ to remove</label>
+      <div id="mg_list" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px"></div>
+    </div>
+    <div class="hint">Removing an HOA here only takes it off the menu; any tasks already under it stay until you delete them.</div>
+  </div>
+</dialog>
+
+<!-- Edit dialog -->
+<dialog id="editdlg">
+  <div class="dhead"><h3>Edit task</h3><button class="dclose" onclick="document.getElementById('editdlg').close()">×</button></div>
+  <div class="dbody">
+    <div>
+      <label class="fld">Action</label>
+      <div class="micwrap">
+        <textarea id="e_action" rows="2"></textarea>
+        <button class="mic" onclick="dictate(this,'e_action')" aria-label="Dictate">🎤</button>
+      </div>
+    </div>
+    <div class="row2">
+      <div><label class="fld">HOA</label><select id="e_hoa"></select></div>
+      <div><label class="fld">Owner</label><select id="e_owner" onchange="ownerOther(this,'e_ownercustom')"></select></div>
+    </div>
+    <input id="e_ownercustom" placeholder="Name (board member / vendor / homeowner)" style="display:none">
+    <div class="row2">
+      <div><label class="fld">Due date</label><input type="date" id="e_due"></div>
+      <div><label class="fld">Reschedule</label><select onchange="if(this.value){document.getElementById('e_due').value=offsetDate(parseInt(this.value,10));this.value=''}">
+        <option value="">Push…</option><option value="1">+1 day</option><option value="7">+1 week</option><option value="14">+2 weeks</option></select></div>
+    </div>
+    <button class="btn" onclick="saveEdit()">Save</button>
+    <div class="row2">
+      <button class="btn sec" onclick="archiveOne()">🗄 Archive</button>
+      <button class="btn sec" onclick="deleteOne()" style="color:#e5848a">Delete</button>
+    </div>
+    <div class="hint">Marking done or editing here updates your board only. Use “Send to Slack” to push changes to the team's list.</div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- team roster (matches the Slack skill) ---------------- */
+const TEAM = ["Jesus","Erick","Natali","Jose","Louisa","Ray","Angela","Andrew","Bill"];
+const STORE_KEY = "tv_action_items_v1";
+const VERSION = "v2";
+document.getElementById('ver').textContent = VERSION;
+
+/* ---------------- storage ---------------- */
+function blankStore(){ return {items:[], meetings:{}, associations:[], seeded:false}; }
+function load(){
+  try{ const s=JSON.parse(localStorage.getItem(STORE_KEY)); if(s&&s.items){ if(!s.associations) s.associations=[]; return s; } }catch(e){}
+  return blankStore();
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }
+  catch(e){ toast("⚠️ Couldn't save on this device"); }
+}
+let DB = load();
+
+/* first-run sample so the app isn't empty (clearable) */
+function seedIfEmpty(){
+  if(DB.seeded || DB.items.length) return;
+  // Starter HOA roster — add the rest via 🏘 Manage HOAs (or bulk-paste your list)
+  if(!DB.associations || !DB.associations.length){
+    DB.associations = ["Anchor Oaks","Kimberly Place","Seaview Terrace"];
+  }
+  const mk=(assoc,action,owner,dueOffset,done)=>({
+    id:uid(), assoc, action, owner, due:offsetDate(dueOffset), done:!!done,
+    doneAt: done?Date.now():null, archived:false, createdAt:Date.now()
+  });
+  DB.items = [
+    mk("Anchor Oaks","Get 3 bids for clubhouse roof repair","Jesus",-7,false),
+    mk("Anchor Oaks","Send violation letter — Unit 14 RV in driveway","Erick",2,false),
+    mk("Anchor Oaks","Confirm reserve-study renewal date with RSS","Ray",21,false),
+    mk("Anchor Oaks","Post approved March minutes to portal","Natali",-15,true),
+    mk("Kimberly Place","Pool gate self-closer repair — get vendor out","Jesus",-3,false),
+    mk("Kimberly Place","Re-bid landscaping contract (3 quotes)","Ray",6,false),
+    mk("Seaview Terrace","Schedule SB 326 balcony inspection","Ray",5,false),
+    mk("Seaview Terrace","Chase insurance agent on renewal quote","Erick",-9,false),
+    mk("Seaview Terrace","Draft assessment-increase notice to owners","Natali",18,false),
+  ];
+  DB.seeded=true; save();
+}
+
+/* ---------------- helpers ---------------- */
+function uid(){ return 'x'+Math.random().toString(36).slice(2,9); }
+function offsetDate(days){ const d=new Date(); d.setDate(d.getDate()+days); return d.toISOString().slice(0,10); }
+function today0(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
+function statusOf(it){
+  if(it.done) return 'closed';
+  if(!it.due) return 'open';
+  const due=new Date(it.due+'T23:59:59'); const days=(due-Date.now())/86400000;
+  if(due<today0()) return 'overdue';
+  if(days<=7) return 'due_soon';
+  return 'open';
+}
+function fmtDue(s){ if(!s) return 'no date';
+  return new Date(s+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2600); }
+function active(){ return DB.items.filter(i=>!i.archived); }
+// The HOA menu = the managed roster (DB.associations) UNION any HOA already on an item.
+function hoas(){ return [...new Set([...(DB.associations||[]), ...DB.items.filter(i=>!i.archived).map(i=>i.assoc)])].filter(Boolean).sort(); }
+
+/* ---------------- render ---------------- */
+let view='hoa';
+function render(){
+  seedIfEmpty();
+  // tiles (active only)
+  const a=active();
+  const c=s=>a.filter(i=>statusOf(i)===s).length;
+  document.getElementById('t-open').textContent=c('open')+c('due_soon')+c('overdue');
+  document.getElementById('t-over').textContent=c('overdue');
+  document.getElementById('t-soon').textContent=c('due_soon');
+  document.getElementById('t-done').textContent=a.filter(i=>i.done).length;
+
+  // hoa filter dropdown
+  const hf=document.getElementById('hoafilter'); const cur=hf.value;
+  hf.innerHTML='<option value="">All HOAs</option>'+hoas().map(h=>`<option>${esc(h)}</option>`).join('');
+  hf.value=cur;
+
+  const status=document.getElementById('statusfilter').value;
+  const hoaSel=hf.value;
+  const listEl=document.getElementById('list'); listEl.innerHTML='';
+
+  // pick pool
+  renderFocus();
+  let pool = status==='archived' ? DB.items.filter(i=>i.archived) : active();
+  pool = pool.filter(i=>{
+    if(hoaSel && i.assoc!==hoaSel) return false;
+    if(status==='open') return !i.done;
+    if(status==='needs') return !i.done && (!i.owner || !i.due);
+    if(status==='done') return i.done;
+    return true; // all / archived
+  });
+  if(!pool.length){ listEl.innerHTML='<div class="empty">Nothing here. Tap ＋ to add a task, or dictate the whole list after your meeting.</div>'; return; }
+
+  const groupKey = view==='person' ? (i=>i.owner||'Unassigned') : (i=>i.assoc);
+  const groups={}; pool.forEach(i=>{ (groups[groupKey(i)]=groups[groupKey(i)]||[]).push(i); });
+  Object.keys(groups).sort().forEach(g=>{
+    const items=groups[g].sort((x,y)=>(x.due||'9999').localeCompare(y.due||'9999'));
+    const openN=items.filter(i=>!i.done && !i.archived).length;
+    const wrap=document.createElement('div'); wrap.className='assoc';
+    const head=document.createElement('div'); head.className='ahead';
+    head.innerHTML=`<span class="caret">▾</span><span class="atitle">${esc(g)}</span><span class="abadge">${openN} open</span>`;
+    const body=document.createElement('div'); body.className='items';
+    items.forEach(it=>body.appendChild(itemRow(it)));
+    // archive button per group (only in By HOA + when completed exist)
+    if(view==='hoa' && status!=='archived' && items.some(i=>i.done && !i.archived)){
+      const ab=document.createElement('button'); ab.className='arch-btn';
+      ab.textContent='🗄 Archive completed items (open items stay)';
+      ab.onclick=(e)=>{ e.stopPropagation(); archiveDone(g); };
+      body.appendChild(ab);
+    }
+    head.onclick=()=>{ head.classList.toggle('closed'); body.style.display=body.style.display==='none'?'':'none'; };
+    wrap.appendChild(head); wrap.appendChild(body); listEl.appendChild(wrap);
+  });
+}
+function itemRow(it){
+  const st=it.archived?'closed':statusOf(it);
+  const needs = !it.archived && !it.done && (!it.owner || !it.due);
+  const row=document.createElement('div'); row.className='item'+(it.done?' done':'');
+  const cb=document.createElement('button'); cb.className='cb'+(it.done?' done':''); cb.setAttribute('aria-label','Complete');
+  cb.onclick=(e)=>{ e.stopPropagation(); toggleDone(it.id); };
+  const det=document.createElement('div'); det.className='idet';
+  const dueClass = st==='overdue'?'overdue':st==='due_soon'?'due_soon':'';
+  det.innerHTML=`<div class="iact">${esc(it.action)}${needs?'<span class="needflag">SET OWNER/DATE</span>':''}</div>
+    <div class="imeta"><span class="dot ${st}"></span>
+      <span class="pill">${esc(it.owner||'unassigned')}</span>
+      <span class="due ${dueClass}">${it.done?'✓ done':fmtDue(it.due)}</span></div>`;
+  det.onclick=()=>openEdit(it.id);
+  const del=document.createElement('button'); del.className='idel'; del.textContent='✎';
+  del.onclick=(e)=>{ e.stopPropagation(); openEdit(it.id); };
+  if(it.archived){ cb.style.visibility='hidden'; det.onclick=null; }
+  row.appendChild(cb); row.appendChild(det); row.appendChild(del);
+  return row;
+}
+function esc(s){ return (s==null?'':''+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* focus strip: the few things that need chasing right now */
+function renderFocus(){
+  const el=document.getElementById('focus'); if(!el) return;
+  const a=active().filter(i=>!i.done);
+  const overdue=a.filter(i=>statusOf(i)==='overdue').sort((x,y)=>(x.due||'').localeCompare(y.due||''));
+  const soon=a.filter(i=>statusOf(i)==='due_soon').sort((x,y)=>(x.due||'').localeCompare(y.due||''));
+  const needs=a.filter(i=>!i.owner||!i.due).length;
+  const top=[...overdue,...soon].slice(0,3);
+  if(!top.length && !needs){
+    el.className='focus clear';
+    el.innerHTML='<h3>✅ Nothing overdue — you\'re clear</h3>';
+    return;
+  }
+  el.className='focus';
+  let h='<h3>🔥 Chase these now'+(needs?` · ${needs} need owner/date`:'')+'</h3>';
+  top.forEach(it=>{
+    const st=statusOf(it);
+    h+=`<div class="frow" data-id="${it.id}"><span class="dot ${st}"></span>
+      <div class="fa">${esc(it.action)}<small>${esc(it.assoc)} · ${esc(it.owner||'unassigned')} · ${st==='overdue'?'was due ':'due '}${fmtDue(it.due)}</small></div></div>`;
+  });
+  el.innerHTML=h;
+  el.querySelectorAll('.frow').forEach(r=>r.onclick=()=>openEdit(r.dataset.id));
+}
+
+/* edit an item */
+let editId=null;
+function openEdit(id){ const it=DB.items.find(i=>i.id===id); if(!it) return; editId=id;
+  fillHoas(document.getElementById('e_hoa')); fillTeam(document.getElementById('e_owner'),true);
+  setSelect('e_hoa',it.assoc);
+  const os=document.getElementById('e_owner'); const cust=document.getElementById('e_ownercustom');
+  if(it.owner && !TEAM.includes(it.owner)){ os.value='__other'; cust.style.display=''; cust.value=it.owner; }
+  else { os.value=it.owner||''; cust.style.display='none'; cust.value=''; }
+  document.getElementById('e_action').value=it.action;
+  document.getElementById('e_due').value=it.due||'';
+  document.getElementById('editdlg').showModal();
+}
+function saveEdit(){ const it=DB.items.find(i=>i.id===editId); if(!it) return;
+  const action=document.getElementById('e_action').value.trim(); if(!action){ toast('Action can\'t be empty'); return; }
+  let assoc=document.getElementById('e_hoa').value; if(assoc==='__new'){ assoc=(prompt('New HOA name:')||'').trim()||it.assoc; if(assoc) addAssoc(assoc); }
+  let owner=document.getElementById('e_owner').value;
+  if(owner==='__other') owner=document.getElementById('e_ownercustom').value.trim();
+  it.action=action; it.assoc=assoc; it.owner=owner; it.due=document.getElementById('e_due').value;
+  save(); render(); document.getElementById('editdlg').close(); toast('Saved');
+}
+function archiveOne(){ const it=DB.items.find(i=>i.id===editId); if(!it) return;
+  it.archived=true; it.archivedAt=Date.now(); save(); render();
+  document.getElementById('editdlg').close(); toast('Archived to history'); }
+function deleteOne(){ if(!confirm('Permanently delete this task? (Archive keeps it in history instead.)')) return;
+  DB.items=DB.items.filter(i=>i.id!==editId); save(); render();
+  document.getElementById('editdlg').close(); toast('Deleted'); }
+function ownerOther(sel,customId){ document.getElementById(customId).style.display = sel.value==='__other'?'':'none'; }
+
+/* manage the HOA roster (the dropdown menu) */
+function addAssoc(name){ name=(name||'').trim(); if(!name) return false;
+  if(!DB.associations) DB.associations=[];
+  if(!DB.associations.some(a=>a.toLowerCase()===name.toLowerCase())){ DB.associations.push(name); return true; }
+  return false; }
+function openManage(){ renderManage(); document.getElementById('managedlg').showModal(); }
+function renderManage(){
+  const list=hoas(); document.getElementById('mg_count').textContent=list.length;
+  const el=document.getElementById('mg_list'); el.innerHTML='';
+  list.forEach(h=>{
+    const inUse=DB.items.some(i=>i.assoc===h);
+    const chip=document.createElement('span'); chip.className='hchip';
+    chip.innerHTML=`<span>${esc(h)}</span>`;
+    const x=document.createElement('button'); x.textContent='✕'; x.title=inUse?'Has tasks — remove from menu only':'Remove';
+    x.onclick=()=>removeHoa(h); chip.appendChild(x); el.appendChild(chip);
+  });
+}
+function addHoaOne(){ const i=document.getElementById('mg_one'); if(addAssoc(i.value)){ save(); i.value=''; renderManage(); refreshHoaDropdowns(); toast('HOA added'); } else toast('Already on the list'); }
+function stripMarker(l){ return l.replace(/^\s*(?:[-*•]\s+|\d+[.)]\s+)/,'').trim(); } // strips "- ", "1. ", "2) " — keeps "520 Lighthouse"
+function addHoaBulk(){ const lines=document.getElementById('mg_bulk').value.split('\n').map(stripMarker).filter(Boolean);
+  let n=0; lines.forEach(l=>{ if(addAssoc(l)) n++; }); if(n){ save(); document.getElementById('mg_bulk').value=''; renderManage(); refreshHoaDropdowns(); toast(`Added ${n} HOA(s)`); } else toast('Nothing new to add'); }
+function removeHoa(name){ if(!confirm(`Remove "${name}" from the menu?`)) return;
+  DB.associations=(DB.associations||[]).filter(a=>a!==name); save(); renderManage(); refreshHoaDropdowns(); render(); }
+function refreshHoaDropdowns(){ const hf=document.getElementById('hoafilter'); const cur=hf.value;
+  hf.innerHTML='<option value="">All HOAs</option>'+hoas().map(h=>`<option>${esc(h)}</option>`).join(''); hf.value=cur; }
+
+/* ---------------- actions ---------------- */
+function toggleDone(id){ const it=DB.items.find(i=>i.id===id); if(!it) return;
+  it.done=!it.done; it.doneAt=it.done?Date.now():null; save(); render();
+  if(it.done) toast('Marked done — tell Claude or it clears at next Slack sync'); }
+function archiveDone(group){
+  const n=DB.items.filter(i=>!i.archived && i.done && (view==='person'?i.owner===group:i.assoc===group)).length;
+  if(!n){ toast('No completed items to archive'); return; }
+  if(!confirm(`Archive ${n} completed item(s) for "${group}"? They move to Archived history and clear from the active list.`)) return;
+  DB.items.forEach(i=>{ if(!i.archived && i.done && (view==='person'?i.owner===group:i.assoc===group)){ i.archived=true; i.archivedAt=Date.now(); } });
+  save(); render(); toast(`Archived ${n} item(s) — ready for the next meeting`);
+}
+
+/* ---------------- add ---------------- */
+let tab='one';
+function fillTeam(sel,withUnassigned){ sel.innerHTML=(withUnassigned?'<option value="">Unassigned</option>':'')+TEAM.map(t=>`<option>${t}</option>`).join('')+'<option value="__other">➕ Other (board / vendor / owner)…</option>'; }
+function fillHoas(sel){ const list=hoas(); sel.innerHTML=list.map(h=>`<option>${esc(h)}</option>`).join('')+'<option value="__new">➕ New HOA…</option>'; }
+function openAdd(){
+  fillTeam(document.getElementById('a_owner'),true);
+  fillHoas(document.getElementById('a_hoa')); fillHoas(document.getElementById('m_hoa'));
+  document.getElementById('a_action').value=''; document.getElementById('a_due').value='';
+  document.getElementById('m_text').value='';
+  document.getElementById('a_ownercustom').style.display='none'; document.getElementById('a_ownercustom').value='';
+  const pre=document.getElementById('hoafilter').value;
+  if(pre){ setSelect('a_hoa',pre); setSelect('m_hoa',pre); }
+  document.getElementById('adddlg').showModal();
+}
+function setSelect(id,val){ const s=document.getElementById(id); if([...s.options].some(o=>o.value===val||o.text===val)) s.value=val; }
+function closeAdd(){ document.getElementById('adddlg').close(); }
+function setTab(t){ tab=t;
+  document.getElementById('tab-one').classList.toggle('on',t==='one');
+  document.getElementById('tab-many').classList.toggle('on',t==='many');
+  document.getElementById('pane-one').style.display=t==='one'?'flex':'none';
+  document.getElementById('pane-many').style.display=t==='many'?'flex':'none';
+  document.getElementById('addtitle').textContent=t==='one'?'Add a task':'Meeting capture';
+}
+function hoaVal(id){ let v=document.getElementById(id).value;
+  if(v==='__new'){ v=(prompt('New HOA name:')||'').trim(); if(v){ addAssoc(v); save(); } }
+  return v; }
+function quickDue(v){ if(!v) return; const d=document.getElementById('a_due');
+  if(v==='meeting'){ const h=document.getElementById('a_hoa').value; const m=DB.meetings[h];
+    if(m){ d.value=m.slice(0,10); } else toast('No next-meeting date set for this HOA yet'); return; }
+  d.value=offsetDate(parseInt(v,10)); }
+function addOne(){
+  const action=document.getElementById('a_action').value.trim();
+  const assoc=hoaVal('a_hoa'); let owner=document.getElementById('a_owner').value;
+  if(owner==='__other') owner=document.getElementById('a_ownercustom').value.trim();
+  const due=document.getElementById('a_due').value;
+  if(!action){ toast('Enter an action'); return; }
+  if(!assoc){ toast('Pick an HOA'); return; }
+  DB.items.push({id:uid(),assoc,action,owner,due,done:false,doneAt:null,archived:false,createdAt:Date.now()});
+  save(); render(); toast('Task added'); closeAdd();
+}
+function addMany(){
+  const assoc=hoaVal('m_hoa'); if(!assoc){ toast('Pick an HOA'); return; }
+  const lines=document.getElementById('m_text').value.split('\n').map(stripMarker).filter(Boolean);
+  if(!lines.length){ toast('Type or dictate at least one line'); return; }
+  const defDue = DB.meetings[assoc] ? DB.meetings[assoc].slice(0,10) : offsetDate(14); // chaseable by default
+  lines.forEach(action=>DB.items.push({id:uid(),assoc,action,owner:'',due:defDue,done:false,doneAt:null,archived:false,createdAt:Date.now()}));
+  save(); render(); toast(`Added ${lines.length} — tap each to set owner (dates default to 2 wks)`); closeAdd();
+  document.getElementById('statusfilter').value='open';
+  document.getElementById('hoafilter').value=assoc; render();
+}
+
+/* ---------------- dictation ---------------- */
+function dictate(btn,targetId,multiline){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const el=document.getElementById(targetId);
+  if(!SR){ el.focus(); toast('Tap the 🎤 on your keyboard to dictate'); return; }
+  const r=new SR(); r.lang='en-US'; r.interimResults=false; r.continuous=!!multiline;
+  btn.classList.add('rec'); btn.textContent='●';
+  r.onresult=e=>{ let txt=''; for(let i=e.resultIndex;i<e.results.length;i++) txt+=e.results[i][0].transcript+(multiline?'\n':' ');
+    el.value=(el.value?el.value.replace(/\s*$/,'')+ (multiline?'\n':' '):'')+txt.trim(); };
+  r.onerror=()=>{ toast('Dictation unavailable — use the keyboard 🎤'); };
+  r.onend=()=>{ btn.classList.remove('rec'); btn.textContent='🎤'; };
+  try{ r.start(); }catch(e){ btn.classList.remove('rec'); btn.textContent='🎤'; el.focus(); }
+}
+
+/* ---------------- meeting + calendar ---------------- */
+function openMeeting(){ const sel=document.getElementById('mt_hoa'); const list=hoas();
+  sel.innerHTML=list.map(h=>`<option>${esc(h)}</option>`).join('');
+  const pre=document.getElementById('hoafilter').value; if(pre) setSelect('mt_hoa',pre);
+  loadMtg(); document.getElementById('mtgdlg').showModal(); }
+function loadMtg(){ const h=document.getElementById('mt_hoa').value; const m=DB.meetings[h];
+  document.getElementById('mt_date').value=m?m.slice(0,10):''; document.getElementById('mt_time').value=m?m.slice(11,16):'18:00'; }
+function saveMtg(){ const h=document.getElementById('mt_hoa').value; const d=document.getElementById('mt_date').value;
+  const t=document.getElementById('mt_time').value||'18:00'; if(!d){ toast('Pick a date'); return; }
+  DB.meetings[h]=d+'T'+t; save(); toast('Next meeting saved for '+h); }
+function icsStamp(dt){ return dt.getUTCFullYear()+pad(dt.getUTCMonth()+1)+pad(dt.getUTCDate())+'T'+pad(dt.getUTCHours())+pad(dt.getUTCMinutes())+'00Z'; }
+function pad(n){ return String(n).padStart(2,'0'); }
+function buildICS(events){
+  let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Terra Vista//Action Items//EN\r\nCALSCALE:GREGORIAN\r\n';
+  events.forEach(ev=>{
+    s+='BEGIN:VEVENT\r\nUID:'+uid()+'@tvhoa\r\nDTSTAMP:'+icsStamp(new Date())+'\r\n';
+    if(ev.allday){ const d=ev.date.replace(/-/g,''); const e=new Date(ev.date+'T00:00:00'); e.setDate(e.getDate()+1);
+      s+='DTSTART;VALUE=DATE:'+d+'\r\nDTEND;VALUE=DATE:'+e.toISOString().slice(0,10).replace(/-/g,'')+'\r\n'; }
+    else { const st=new Date(ev.dt); const en=new Date(st.getTime()+90*60000);
+      s+='DTSTART:'+icsStamp(st)+'\r\nDTEND:'+icsStamp(en)+'\r\n'; }
+    s+='SUMMARY:'+icsEsc(ev.summary)+'\r\n';
+    if(ev.desc) s+='DESCRIPTION:'+icsEsc(ev.desc)+'\r\n';
+    s+='BEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Reminder\r\nEND:VALARM\r\n';
+    s+='END:VEVENT\r\n';
+  });
+  s+='END:VCALENDAR\r\n'; return s;
+}
+function icsEsc(t){ return (''+t).replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n'); }
+function addMeetingToCal(){ const h=document.getElementById('mt_hoa').value; const d=document.getElementById('mt_date').value;
+  const t=document.getElementById('mt_time').value||'18:00'; if(!d){ toast('Pick a date first'); return; }
+  DB.meetings[h]=d+'T'+t; save();
+  const ics=buildICS([{dt:d+'T'+t, summary:h+' — Board Meeting', desc:'Terra Vista HOA board meeting'}]);
+  deliverFile(new Blob([ics],{type:'text/calendar'}), h.replace(/\W+/g,'_')+'_meeting.ics','text/calendar'); }
+function addDeadlinesToCal(){ const h=document.getElementById('mt_hoa').value;
+  const items=active().filter(i=>i.assoc===h && !i.done && i.due);
+  if(!items.length){ toast('No open dated items for '+h); return; }
+  const ics=buildICS(items.map(i=>({allday:true, date:i.due, summary:'DUE: '+i.action+' ('+h+')', desc:'Owner: '+(i.owner||'—')})));
+  deliverFile(new Blob([ics],{type:'text/calendar'}), h.replace(/\W+/g,'_')+'_deadlines.ics','text/calendar'); }
+
+/* ---------------- share / export (iOS share sheet) ---------------- */
+async function deliverFile(blob,name,type){
+  const file=new File([blob],name,{type});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file],title:name}); return; }catch(e){ if(e.name==='AbortError') return; }
+  }
+  const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function slackText(){
+  let out='*Terra Vista — Action Items* ('+new Date().toLocaleDateString()+')\n';
+  hoas().forEach(h=>{
+    const items=active().filter(i=>i.assoc===h && !i.done);
+    if(!items.length) return;
+    out+='\n*'+h+'*\n';
+    items.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).forEach(i=>{
+      const st=statusOf(i); const flag=st==='overdue'?'⚠️ ':st==='due_soon'?'🗓 ':'• ';
+      out+=flag+i.action+' — '+(i.owner||'unassigned')+' — due '+fmtDue(i.due)+'\n';
+    });
+  });
+  return out;
+}
+async function exportForSlack(){
+  const txt=slackText();
+  // Deliver BOTH: the readable summary (to read/paste) AND the JSON with stable IDs
+  // so Claude can reconcile against the Slack Canvas by id (no fragile keyword matching).
+  const bundle = txt + "\n\n---8<--- machine data for Claude (do not edit) ---8<---\n"
+    + JSON.stringify({type:'tv_action_items', exportedAt:new Date().toISOString(), items:active().filter(i=>!i.done)});
+  const file=new File([bundle],'action_items_for_slack.txt',{type:'text/plain'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file],title:'Action Items for Slack'}); return; }catch(e){ if(e.name==='AbortError') return; }
+  }
+  try{ await navigator.clipboard.writeText(bundle); toast('Copied — hand to Claude to post/sync to Slack'); }
+  catch(e){ deliverFile(new Blob([bundle],{type:'text/plain'}),'action_items_for_slack.txt','text/plain'); }
+}
+function exportBackup(){ deliverFile(new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}),'action_items_backup.json','application/json'); }
+function importBackup(input){ const f=input.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d&&d.items){ DB=d; save(); render(); toast('Restored '+d.items.length+' item(s)'); } else toast('Not a valid backup'); }catch(e){ toast('Could not read file'); } };
+  r.readAsText(f); input.value=''; }
+
+/* ---------------- wire up ---------------- */
+document.querySelectorAll('#viewseg button').forEach(b=>b.onclick=()=>{
+  view=b.dataset.v; document.querySelectorAll('#viewseg button').forEach(x=>x.classList.toggle('on',x===b)); render();
+});
+document.getElementById('statusfilter').onchange=render;
+document.getElementById('hoafilter').onchange=render;
+render();
+</script>
+</body>
+</html>
